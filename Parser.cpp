@@ -19,6 +19,7 @@ Parser::Parser(int argc, char *argv[])
             cout << "-f [cowname] to change the cow source" << endl;
             cout << "-c [cloudname] to change the cloud source" << endl;
             cout << "-T [1 or 2 chars] to set a tongue" << endl;
+            cout << "-e [1 or 2 chars] to set eyes (cow file must contain $e)" << endl;
             cout << "-s to change weather to snow" << endl;
             cout << "-r to change weather to rain" << endl;
 	          cout << "-ks to see cringe sun" << endl;
@@ -28,21 +29,47 @@ Parser::Parser(int argc, char *argv[])
         }
         if (tmp == "-f")
         {
+            if (arg + 1 >= argc)
+            {
+                cout << "option -f requires an argument (see -h)" << endl;
+                exit(1);
+            }
             arg++;
             cowsource = argv[arg];
             flags.cowsource = true;
         }
         else if (tmp == "-c")
         {
+            if (arg + 1 >= argc)
+            {
+                cout << "option -c requires an argument (see -h)" << endl;
+                exit(1);
+            }
             arg++;
             cloudsource = argv[arg];
             flags.cloudsource = true;
         }
         else if (tmp == "-T")
         {
+            if (arg + 1 >= argc)
+            {
+                cout << "option -T requires an argument (see -h)" << endl;
+                exit(1);
+            }
             arg++;
             tongue = argv[arg];
             flags.tongue = true;
+        }
+        else if (tmp == "-e")
+        {
+            if (arg + 1 >= argc)
+            {
+                cout << "option -e requires an argument (see -h)" << endl;
+                exit(1);
+            }
+            arg++;
+            eyes = argv[arg];
+            flags.eyes = true;
         }
         else if (tmp == "-s")
             flags.snow = true;
@@ -110,6 +137,14 @@ string Parser::getTongue()
         return tongue.append(" ").substr(0, 2);
     else
         return "  ";
+}
+
+string Parser::getEyes()
+{
+    if (flags.eyes)
+        return eyes.append("  ").substr(0, 2);
+    else
+        return "oo";
 }
 
 char Parser::getFill()
