@@ -4,7 +4,7 @@
 using std::cout;
 using std::endl;
 
-Cow::Cow(string tongue, string fname) : ASCIIPicture("./cows/" + fname + ".cow"), tongue(tongue)
+Cow::Cow(string tongue, string fname, string eyes) : ASCIIPicture("./cows/" + fname + ".cow"), tongue(tongue), eyes(eyes)
 {
 }
 
@@ -24,6 +24,13 @@ void Cow::print(unsigned int left, char fill, unsigned int width)
                 && picture[i][j+1] == 't')
             {
                 cout << tongue;
+                j++;
+            }
+            // $e is replaced with given eyes chars
+            else if (j+1 < picture[i].size() && picture[i][j] == '$'
+                && picture[i][j+1] == 'e')
+            {
+                cout << eyes;
                 j++;
             }
             else 

@@ -6,10 +6,11 @@
 class Cow : public ASCIIPicture {
 
     string tongue;
+    string eyes;
 
 public:
 
-    Cow(string tongue, string fname);
+    Cow(string tongue, string fname, string eyes = "oo");
     ~Cow();
 
     void print(unsigned int left, char fill, unsigned int width);

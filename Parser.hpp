@@ -6,7 +6,7 @@ using std::string;
 
 class Parser {
 
-    string cowsource, cloudsource, message, tongue;
+    string cowsource, cloudsource, message, tongue, eyes;
     struct Flags {
         bool cowsource = false;
         bool cloudsource = false;
@@ -30,6 +30,7 @@ public:
     char   getSun();
     string getMessage();
     string getTongue();
+    string getEyes();
 };
 
 #endif
